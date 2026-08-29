@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Book Collection</title>
+    <link rel="stylesheet" href="/images/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-book-open"></i> My Book Collection</h1>
+                <p class="subtitle">Track and manage your reading journey</p>
+            </div>
+            <div class="header-actions">
+                <a href="./addbook" class="btn btn-add-top"><i class="fas fa-plus"></i> Add New Book</a>
+            </div>
+        </header>
+
+        <div class="controls">
+            <form method="GET" action="/" class="search-form">
+                <div class="search-box">
+                    <input type="text" name="search" placeholder="Search by title, author, notes" value="<%= searchQuery %>">
+                    <button type="submit"><i class="fas fa-search"></i> Search</button>
+                </div>
+            </form>
+
+            <form method="GET" action="/" class="sort-form">
+                <label for="sort">Sort by: </label>
+                <select name="sort" id="sort" onchange="this.form.submit()">
+                    <option value="title" <%=(sortField==='title' ) ? 'selected' : '' %>>Title</option>
+                    <option value="author" <%=(sortField==='author' ) ? 'selected' : '' %>>Author</option>
+                    <option value="rating" <%=(sortField==='rating' ) ? 'selected' : '' %>>Rating</option>
+                    <option value="read_date" <%=(sortField==='read_date' ) ? 'selected' : '' %>>Read Date</option>
+                </select>
+            </form>
+        </div>
+
+        <div class="books-grid">
+            <% books.forEach(e=> { %>
+            <div class="book-card">
+                <div class="book-cover">
+                    <% if (e.isbn_no) { %>
+                        <img src="https://covers.openlibrary.org/b/isbn/<%= e.isbn_no %>-M.jpg" alt="Cover">
+                    <% } else if (e.cover_i) { %>
+                        <img src="https://covers.openlibrary.org/b/id/<%= e.cover_i %>-M.jpg" alt="Cover">
+                    <% } else { %>
+                        <img src="/images/placeholder.png" alt="No cover available">
+                    <% } %>
+                </div>
+
+                <div class="book-info">
+                    <h3 class="book-title"><%= e.title %></h3>
+                    <p class="book-author"><i class="fas fa-user"></i> <%= e.author %></p>
+                    
+                    <div class="rating">
+                        <% for(let i = 1; i <= 5; i++) { %>
+                            <i class="fas fa-star <%= i <= e.rating ? 'filled' : '' %>"></i>
+                        <% } %>
+                    </div>
+                    
+                    <% if (e.notes) { %>
+                    <div class="book-notes">
+                        <p><%= e.notes %></p>
+                    </div>
+                    <% } %>
+                    
+                    <p class="read-date"><i class="far fa-calendar-alt"></i> Read on: <%= e.read_date.toLocaleDateString("en-GB", { day: "numeric" , month: "short", year: "numeric" }) %></p>
+                </div>
+
+                <div class="book-actions">
+                    <a href="/updatebook/<%= e.id %>" class="btn btn-edit"><i class="fas fa-edit"></i> Edit</a>
+                    <form action="/delete/<%= e.id %>" method="POST">
+                        <button type="submit" class="btn btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                    </form>
+                </div>
+            </div>
+            <% }); %>
+        </div>
+
+         <!-- <div class="add-book-container">
+            <a href="./addbook" class="btn btn-add-bottom"><i class="fas fa-plus"></i> ADD NEW BOOK</a>
+        </div> -->
+    </div>
+</body>
+</html>

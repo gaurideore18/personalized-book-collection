@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bookcover</title>
+    <link rel="stylesheet" href="/images/style.css">
+
+</head>
+
+<body>
+    <form method="GET" action="/">
+        <input type="text" name="search" placeholder="Search by title, author, notes" value="<%= searchQuery %>">
+        <button type="submit">Search</button>
+    </form>
+
+    <form method="GET" action="/">
+        <label for="sort">Sort by: </label>
+        <select name="sort" id="sort" onchange="this.form.submit()">
+            <option value="title" <%=(sortField==='title' ) ? 'selected' : '' %>>Title</option>
+            <option value="author" <%=(sortField==='author' ) ? 'selected' : '' %>>Author</option>
+            <option value="rating" <%=(sortField==='rating' ) ? 'selected' : '' %>>Rating</option>
+            <option value="read_date" <%=(sortField==='read_date' ) ? 'selected' : '' %>>Read Date</option>
+
+        </select>
+    </form>
+
+    <div>
+        <% books.forEach(e=> { %>
+            <% if (e.isbn_no) { %>
+                <img src="https://covers.openlibrary.org/b/isbn/<%= e.isbn_no %>-M.jpg" alt="Cover">
+                <% } else if (e.cover_i) { %>
+                    <img src="https://covers.openlibrary.org/b/id/<%= e.cover_i %>-M.jpg" alt="Cover">
+                    <% } else { %>
+                        <img src="/images/placeholder.png" alt="No cover available" height="230px" width="230px">
+                        <% } %>
+
+
+                            <p>Title : <%= e.title %>
+                            </p>
+                            <p>Author : <%= e.author %>
+                            </p>
+                            <p>Rating : <%= e.rating %>
+                            </p>
+                            <p>Notes : <%= e.notes %>
+                            </p>
+                            <p>Read on: <%= e.read_date.toLocaleDateString("en-GB", { day: "numeric" , month: "short" ,
+                                    year: "numeric" }) %>
+                            </p>
+
+                            <div>
+                                <a href="/updatebook/<%= e.id %>"><button>edit book info</button></a>
+                            </div>
+                            <div>
+                                <form action="/delete/<%= e.id %>" method="POST">
+                                    <button type="submit">Delete</button>
+                                </form>
+
+                            </div>
+
+                            <% }); %>
+
+    </div>
+    <div>
+        <button>
+            <a href="./addbook">ADD NEW BOOK</a>
+        </button>
+    </div>
+</body>
+
+</html>

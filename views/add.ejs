@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Book</title>
+    <link rel="stylesheet" href="/images/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-book-open"></i> My Book Collection</h1>
+                <p class="subtitle">Add a new book to your collection</p>
+            </div>
+        </header>
+
+        <form action="/addbook" method="post" class="add-book-form">
+            <h2>Add a New Book</h2>
+            
+            <div class="form-group">
+                <input type="text" placeholder="Title" name="title" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="text" placeholder="Author" name="author" required>
+            </div>
+            
+            <div class="form-group">
+                <span class="rating-label">Rating</span>
+                <div class="rating-input">
+                    <input type="radio" id="star5" name="rating" value="5">
+                    <label for="star5">★</label>
+                    <input type="radio" id="star4" name="rating" value="4">
+                    <label for="star4">★</label>
+                    <input type="radio" id="star3" name="rating" value="3">
+                    <label for="star3">★</label>
+                    <input type="radio" id="star2" name="rating" value="2">
+                    <label for="star2">★</label>
+                    <input type="radio" id="star1" name="rating" value="1" required>
+                    <label for="star1">★</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <textarea placeholder="Notes (optional)" name="notes"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <input type="date" name="read_date" required>
+            </div>
+            
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-plus-circle"></i> Add Book
+            </button>
+            
+            <div class="form-footer">
+                Fill in the details to add a new book to your collection
+            </div>
+        </form>
+    </div>
+</body>
+</html>

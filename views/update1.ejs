@@ -1,0 +1,10 @@
+<form action="/updatebook/<%= books.id %>" method="POST">
+  <input type="text" name="title" value="<%= books.title %>" placeholder="Title">
+  <input type="text" name="author" value="<%= books.author %>" placeholder="Author">
+  <input type="number" name="rating" value="<%= books.rating %>" placeholder="Rating">
+  <input type="text" name="notes" value="<%= books.notes %>" placeholder="Notes">
+  <input type="date" name="read_date" value="<%= books.read_date.toISOString().split('T')[0] %>">
+  <!-- <input type="number" name="isbn_no" value="<%= books.isbn_no %>" placeholder="ISBN NO"> -->
+
+  <button type="submit">Save</button>
+</form>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Book</title>
+    <link rel="stylesheet" href="/images/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-book-open"></i> My Book Collection</h1>
+                <p class="subtitle">Update book information</p>
+            </div>
+        </header>
+
+        <form action="/updatebook/<%= books.id %>" method="POST" class="update-book-form">
+            <h2>Update Book</h2>
+            
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" value="<%= books.title %>" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="author">Author</label>
+                <input type="text" id="author" name="author" value="<%= books.author %>" required>
+            </div>
+            
+            <div class="form-group">
+                <span class="rating-label">Rating</span>
+                <div class="rating-input">
+                    <% for(let i = 1; i <= 5; i++) { %>
+                        <input type="radio" id="star<%= i %>" name="rating" value="<%= i %>" <%= books.rating == i ? 'checked' : '' %>>
+                        <label for="star<%= i %>">★</label>
+                    <% } %>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="notes">Notes</label>
+                <textarea id="notes" name="notes"><%= books.notes %></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="read_date">Read Date</label>
+                <input type="date" id="read_date" name="read_date" value="<%= books.read_date.toISOString().split('T')[0] %>" required>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-save"><i class="fas fa-save"></i> Save Changes</button>
+                <a href="/" class="btn btn-cancel"><i class="fas fa-times"></i> Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
